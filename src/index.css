@@ -12,6 +12,29 @@ html {
 body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Wide tables scroll inside their own box instead of stretching the page. */
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.prose td,
+.prose th {
+  white-space: normal;
+  min-width: 7rem;
+}
+
+.prose pre {
+  overflow-x: auto;
+}
+
+.prose :where(p, li, h1, h2, h3, blockquote) {
+  overflow-wrap: anywhere;
 }
 
 @media print {
@@ -42,6 +65,11 @@ body {
   table,
   blockquote {
     break-inside: avoid;
+  }
+  .prose table {
+    display: table;
+    width: 100%;
+    overflow: visible;
   }
   @page {
     margin: 16mm 14mm 20mm;
